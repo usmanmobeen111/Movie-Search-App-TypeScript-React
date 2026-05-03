@@ -297,3 +297,272 @@ body {
   font-size: 3rem;
   margin-bottom: 0.75rem;
 }
+
+/* ─── Movie Card Link (reset anchor styles) ───────────────────────── */
+.movie-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* ─── Detail Shell ────────────────────────────────────────────────── */
+.detail-shell {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d0f14 0%, #1a1d27 50%, #0d0f14 100%);
+  padding: 2rem 1.5rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ─── Back Button ─────────────────────────────────────────────────── */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(124, 77, 255, 0.3);
+  border-radius: 999px;
+  color: #a78bfa;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  margin-bottom: 2.5rem;
+  font-family: "Inter", sans-serif;
+}
+
+.back-btn:hover {
+  background: rgba(124, 77, 255, 0.15);
+  transform: translateX(-3px);
+}
+
+/* ─── Detail Layout ───────────────────────────────────────────────── */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ─── Poster Column ───────────────────────────────────────────────── */
+.detail-poster-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.detail-poster-wrapper {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  background: #12141d;
+}
+
+.detail-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Rating Ring ─────────────────────────────────────────────────── */
+.rating-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.rating-ring {
+  width: 80px;
+  height: 80px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 6;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: url(#ratingGradient);
+  stroke: #7c4dff;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s ease;
+}
+
+.rating-text {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  margin-top: -56px;
+}
+
+.rating-card {
+  position: relative;
+}
+
+.rating-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  line-height: 1;
+}
+
+.rating-label {
+  display: none;
+}
+
+.rating-caption {
+  font-size: 0.72rem;
+  color: #64748b;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+/* ─── Info Column ─────────────────────────────────────────────────── */
+.detail-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rated-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: rgba(124, 77, 255, 0.15);
+  border: 1px solid rgba(124, 77, 255, 0.35);
+  color: #a78bfa;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.detail-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.detail-year-dir {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.detail-year-dir strong {
+  color: #94a3b8;
+}
+
+/* ─── Genre Tags ──────────────────────────────────────────────────── */
+.genre-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.genre-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(224, 64, 251, 0.1);
+  border: 1px solid rgba(224, 64, 251, 0.3);
+  color: #e879f9;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ─── Meta Pills ──────────────────────────────────────────────────── */
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+/* ─── Sections ────────────────────────────────────────────────────── */
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.detail-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7c4dff;
+}
+
+.detail-plot {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  line-height: 1.75;
+}
+
+/* ─── Cast Tags ───────────────────────────────────────────────────── */
+.cast-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cast-tag {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 0.82rem;
+}
+
+/* ─── Detail Loading / Error ──────────────────────────────────────── */
+.detail-loading,
+.detail-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 1rem;
+  color: #64748b;
+  background: #0d0f14;
+  font-size: 0.95rem;
+}
