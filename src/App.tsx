@@ -10,7 +10,7 @@ const [movieTitle, setMovieTitle] = useState<string>("bullet train")
 const [movies, setMovies] = useState<Movie[]>([]);
 
 
-const API_KEY: string = "626e193e"
+const API_KEY: string = import.meta.env.VITE_OMDB_API_KEY
 
 const URL = `https://www.omdbapi.com/?s=${movieTitle}&apikey=${API_KEY}`;
 
