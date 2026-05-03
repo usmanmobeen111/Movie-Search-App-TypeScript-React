@@ -1,3 +1,6 @@
+import { useState } from "react";
+import MoviePlaceHolder from "./MoviePlaceHolder";
+
 export interface Movie {
   Title: string;
   Year: string;
@@ -6,17 +9,31 @@ export interface Movie {
 }
 
 const MovieCard = ({ Title, Year, Poster }: Movie) => {
-  return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden hover:scale-105 transition">
-      <img
-        src={Poster !== "N/A" ? Poster : "/placeholder.png"}
-        alt={Title}
-        className="w-full h-64 object-cover"
-      />
+  const [imgError, setImgError] = useState(false);
+  const showPoster = Poster && Poster !== "N/A" && !imgError;
 
-      <div className="p-4">
-        <h2 className="text-lg font-semibold">{Title}</h2>
-        <p className="text-gray-600">{Year}</p>
+  return (
+    <div className="movie-card">
+      {/* Poster Area */}
+      <div className="movie-poster-wrapper">
+        {showPoster ? (
+          <img
+            src={Poster}
+            alt={Title}
+            className="movie-poster-img"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <MoviePlaceHolder title={Title} />
+        )}
+
+        {/* Year badge */}
+        <span className="movie-year-badge">{Year}</span>
+      </div>
+
+      {/* Info Panel */}
+      <div className="movie-info">
+        <h2 className="movie-title">{Title}</h2>
       </div>
     </div>
   );

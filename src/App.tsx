@@ -69,43 +69,58 @@ const App = () => {
   }, []);
 
   const displayMovies = movies.length > 0 ? movies : popularMovies;
+  const isSearch = movies.length > 0;
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      {/* 🔍 Search */}
-      <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold mb-4">🎬 Movie Finder</h1>
+    <div className="app-shell">
+      {/* 🔍 Search Header */}
+      <div className="search-header">
+        <h1 className="app-title">🎬 Movie Finder</h1>
+        <p className="app-subtitle">Search millions of movies instantly</p>
 
-        <form onSubmit={handleMovieSearch} className="flex justify-center gap-2">
+        <form onSubmit={handleMovieSearch} className="search-form">
           <input
+            id="movie-search-input"
             type="text"
             placeholder="Search movies..."
             value={movieTitle}
             onChange={(e) => setMovieTitle(e.target.value)}
-            className="px-4 py-2 rounded-md border w-64"
+            className="search-input"
           />
-          <button
-            type="submit"
-            className="bg-blue-500 text-white px-4 py-2 rounded-md"
-          >
+          <button id="movie-search-btn" type="submit" className="search-btn">
             Search
           </button>
         </form>
       </div>
 
       {/* ⏳ Loading */}
-      {loading && <p className="text-center text-lg">Loading...</p>}
+      {loading && (
+        <div className="loading-wrapper">
+          <div className="spinner" />
+          <span>Fetching movies…</span>
+        </div>
+      )}
 
       {/* 🎥 Movies Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {displayMovies.map((movie) => (
-          <MovieCard key={movie.imdbID} {...movie} />
-        ))}
-      </div>
+      {!loading && displayMovies.length > 0 && (
+        <>
+          <p className="section-label">
+            {isSearch ? `Results for "${movieTitle}"` : "Popular Movies"}
+          </p>
+          <div className="movies-grid">
+            {displayMovies.map((movie) => (
+              <MovieCard key={movie.imdbID} {...movie} />
+            ))}
+          </div>
+        </>
+      )}
 
       {/* ❌ No Results */}
       {!loading && displayMovies.length === 0 && (
-        <p className="text-center text-red-500 mt-6">No movies found 😅</p>
+        <div className="empty-state">
+          <div className="empty-state-icon">😅</div>
+          <p>No movies found. Try a different search!</p>
+        </div>
       )}
     </div>
   );
